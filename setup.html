@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Chess.Hoss - Setup</title>
+
+<style>
+body{
+margin:0;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#000,#1a1a1a);
+font-family:Arial;
+color:gold;
+}
+
+.box{
+text-align:center;
+padding:30px;
+border:2px solid gold;
+border-radius:15px;
+box-shadow:0 0 25px gold;
+width:300px;
+}
+
+input,select{
+padding:10px;
+width:90%;
+margin:8px 0;
+border:none;
+border-radius:8px;
+}
+
+button{
+margin-top:15px;
+padding:10px 20px;
+background:gold;
+border:none;
+cursor:pointer;
+font-weight:bold;
+border-radius:8px;
+width:100%;
+}
+
+button:hover{
+background:#ffd700;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+<h2>♟️ Game Setup</h2>
+
+<input type="text" id="p1" placeholder="Player 1 Name">
+<input type="text" id="p2" placeholder="Player 2 Name">
+
+<select id="time">
+<option value="5">5 Minutes</option>
+<option value="10">10 Minutes</option>
+<option value="15">15 Minutes</option>
+</select>
+
+<button onclick="startGame()">Start Game</button>
+</div>
+
+<script>
+function startGame(){
+let p1 = document.getElementById("p1").value;
+let p2 = document.getElementById("p2").value;
+let time = document.getElementById("time").value;
+
+if(p1 === "" || p2 === ""){
+alert("Enter player names");
+return;
+}
+
+// نحفظ البيانات ونروح للعبة
+localStorage.setItem("p1", p1);
+localStorage.setItem("p2", p2);
+localStorage.setItem("time", time);
+
+window.location.href = "game ofline.html";
+}
+</script>
+
+</body>
+</html>

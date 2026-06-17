@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Chess.Hoss - Online</title>
+<link rel="icon" href="chess-hoss-logo.jpeg">
+
+<style>
+
+body{
+  margin:0;
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:radial-gradient(circle,#111,#000);
+  font-family:Arial,sans-serif;
+  color:gold;
+  padding:20px;
+  box-sizing:border-box;
+}
+
+.box{
+  width:100%;
+  max-width:380px;
+
+  background:rgba(0,0,0,.55);
+  border:2px solid rgba(255,215,0,.8);
+  border-radius:20px;
+
+  padding:35px 25px;
+
+  box-shadow:
+    0 0 12px rgba(255,215,0,.6),
+    0 0 35px rgba(255,215,0,.35),
+    0 0 80px rgba(255,215,0,.15);
+
+  display:flex;
+  flex-direction:column;
+  gap:15px;
+  text-align:center;
+}
+
+.logo{
+  font-size:55px;
+}
+
+h1{
+  margin:0;
+  font-size:28px;
+}
+
+p{
+  margin:0;
+  opacity:.85;
+}
+
+input,
+button{
+  width:100%;
+  box-sizing:border-box;
+}
+
+input{
+  padding:14px;
+  border:none;
+  border-radius:12px;
+  background:#fff;
+  color:#000;
+  font-size:15px;
+  outline:none;
+}
+
+input:focus{
+  box-shadow:0 0 15px gold;
+}
+
+button{
+  padding:14px;
+  border:none;
+  border-radius:12px;
+  background:gold;
+  color:#000;
+  font-size:16px;
+  font-weight:bold;
+  cursor:pointer;
+  transition:.2s;
+}
+
+button:hover{
+  background:#ffdf33;
+  transform:scale(1.03);
+  box-shadow:0 0 15px gold;
+}
+
+#msg{
+  color:#ff4d4d;
+  min-height:18px;
+  font-size:13px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="box">
+
+<div class="logo">♟️</div>
+
+<h1>Online Mode</h1>
+
+<p>Enter your name and your friend's name</p>
+
+<input
+type="text"
+id="myName"
+placeholder="Your Name"
+>
+
+<input
+type="text"
+id="friendName"
+placeholder="Friend Name"
+>
+
+<button onclick="startOnline()">
+🎮 Continue
+</button>
+
+<p id="msg"></p>
+
+</div>
+
+<script>
+
+function startOnline(){
+
+  let myName =
+    document.getElementById("myName")
+    .value.trim();
+
+  let friendName =
+    document.getElementById("friendName")
+    .value.trim();
+
+  if(myName === "" || friendName === ""){
+    document.getElementById("msg")
+      .innerText =
+      "Enter both names ❌";
+    return;
+  }
+
+  localStorage.setItem("p1", myName);
+  localStorage.setItem("p2", friendName);
+
+  window.location.href = "game.html";
+}
+
+</script>
+
+</body>
+</html>
